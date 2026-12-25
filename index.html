@@ -1,42 +1,32 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TERMINAL DE ACESSO // RESTRITO</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquivo 01</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="terminal">
-        <div class="header">
-            <p>SISTEMA_ARQUIVO v1.4</p>
-            <p>STATUS: AGUARDANDO AUTENTICAÇÃO...</p>
-        </div>
+  <div class="container">
+    <h1>&gt; ACESSO RESTRITO</h1>
+    <p id="mensagem">Insira a chave de acesso para descriptografar o primeiro registro.</p>
 
-        <div class="output" id="output">
-            <p>&gt; Conexão estabelecida.</p>
-            <p>&gt; Insira a chave de acesso para descriptografar os registros.</p>
-        </div>
-
-        <form id="login-form" onsubmit="verificar(event)">
-            <label for="senha">&gt; CHAVE:</label>
-            <input 
-                type="text" 
-                id="senha" 
-                placeholder="Digite o código..." 
-                autocomplete="off" 
-                spellcheck="false"
-                autofocus
-            >
-            <button type="submit">ENTRAR</button>
-        </form>
-
-        <p id="mensagem"></p>
+    <div class="entrada">
+      <input type="text" id="campoSenha" placeholder="Digite a senha..." autocomplete="off">
+      <button id="btnEnviar">VERIFICAR</button>
     </div>
 
-    <!-- Pista escondida no código-fonte: quem apertar F12 vai ver isso -->
-    <!-- LOG_01: Nem toda resposta está escrita em letras. Ouça os pontos e traços. -->
+    <p id="feedback" class="oculto"></p>
 
-    <script src="script.js"></script>
+    <!-- Área escondida que só aparece quando acertam a senha -->
+    <div id="conteudoLiberado" class="oculto">
+      <hr>
+      <h2>REGISTRO DESBLOQUEADO</h2>
+      <p>Parabéns, vocês passaram da primeira etapa. A próxima pista ficará aqui.</p>
+    </div>
+  </div>
+
+  <!-- A gente conecta o JS sempre no final do body -->
+  <script src="script.js"></script>
 </body>
 </html>
