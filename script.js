@@ -1,15 +1,18 @@
-// Senha em Morse: 24 de outubro de 2025
-// (Dica: usar .replace(/\s+/g, ' ') evita erro se a pessoa digitar espaço duplo)
-const senhaCorreta = "..--- ....- / -.. . / --- ..- - ..- -... .-. --- / -.. . / ..--- ----- ..--- .....";
+const senhaCorretaBase64 = "Li4tLS0gLi4uLi0gLyAtLi4gLiAvIC0tLSAuLi0gLSAuLi0gLS4uLiAuLS4gLS0tIC8gLS4uIC4gLyAuLi0tLSAtLS0tLSAuLi0tLSAuLi4uLg==";
 
-function verificarSenha(entrada) {
-    const tentativa = entrada.trim().replace(/\s+/g, ' ');
+function verificar() {
+    const input = document.getElementById("senha"); // ajuste para o id do seu input
+    const mensagem = document.getElementById("mensagem"); // ajuste para o id do seu texto de resposta
     
-    if (tentativa === senhaCorreta) {
-        // Aqui vai o código que libera o terminal / mostra a pista
-        console.log("ACESSO LIBERADO");
+    const tentativaLimpa = input.value.trim().replace(/\s+/g, ' ');
+
+    if (btoa(tentativaLimpa) === senhaCorretaBase64) {
+        mensagem.textContent = "ACESSO LIBERADO.";
+        mensagem.style.color = "#33ff66";
+        // Aqui você pode redirecionar para a página secreta:
+        // window.location.href = "fase2.html";
     } else {
-        // Aqui vai a mensagem de erro
-        console.log("ACESSO NEGADO");
+        mensagem.textContent = "ACESSO NEGADO.";
+        mensagem.style.color = "#ff3333";
     }
 }
