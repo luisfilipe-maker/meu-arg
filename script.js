@@ -1,29 +1,15 @@
-const SENHA_CORRETA = "..--- ....- / .---- ----- / ..--- ----- ..--- ....."; // Depois trocamos por algo mais esperto
+// Senha em Morse: 24 de outubro de 2025
+// (Dica: usar .replace(/\s+/g, ' ') evita erro se a pessoa digitar espaço duplo)
+const senhaCorreta = "..--- ....- / -.. . / --- ..- - ..- -... .-. --- / -.. . / ..--- ----- ..--- .....";
 
-const campoSenha = document.getElementById("campoSenha");
-const btnEnviar = document.getElementById("btnEnviar");
-const feedback = document.getElementById("feedback");
-const conteudoLiberado = document.getElementById("conteudoLiberado");
-
-function verificarSenha() {
-  const digitado = campoSenha.value.trim().toLowerCase();
-
-  if (digitado === SENHA_CORRETA) {
-    feedback.textContent = "Acesso concedido.";
-    feedback.className = "sucesso";
-    conteudoLiberado.classList.remove("oculto");
-  } else {
-    feedback.textContent = "Chave inválida. Tente novamente.";
-    feedback.className = "erro";
-    conteudoLiberado.classList.add("oculto");
-  }
+function verificarSenha(entrada) {
+    const tentativa = entrada.trim().replace(/\s+/g, ' ');
+    
+    if (tentativa === senhaCorreta) {
+        // Aqui vai o código que libera o terminal / mostra a pista
+        console.log("ACESSO LIBERADO");
+    } else {
+        // Aqui vai a mensagem de erro
+        console.log("ACESSO NEGADO");
+    }
 }
-
-btnEnviar.addEventListener("click", verificarSenha);
-
-// Permite apertar Enter no teclado
-campoSenha.addEventListener("keydown", function (evento) {
-  if (evento.key === "Enter") {
-    verificarSenha();
-  }
-});
