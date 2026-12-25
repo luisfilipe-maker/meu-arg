@@ -1,4 +1,4 @@
-const SENHA_CORRETA = "teste"; // Depois trocamos por algo mais esperto
+const SENHA_CORRETA = "..--- ....- / .---- ----- / ..--- ----- ..--- ....."; // Depois trocamos por algo mais esperto
 
 const campoSenha = document.getElementById("campoSenha");
 const btnEnviar = document.getElementById("btnEnviar");
