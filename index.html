@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquivo 01</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>&gt; ACESSO RESTRITO</h1>
+    <p id="mensagem">Insira a chave de acesso para descriptografar o primeiro registro.</p>
+
+    <div class="entrada">
+      <input type="text" id="campoSenha" placeholder="Digite a senha..." autocomplete="off">
+      <button id="btnEnviar">VERIFICAR</button>
+    </div>
+
+    <p id="feedback" class="oculto"></p>
+
+    <!-- Área escondida que só aparece quando acertam a senha -->
+    <div id="conteudoLiberado" class="oculto">
+      <hr>
+      <h2>REGISTRO DESBLOQUEADO</h2>
+      <p>Parabéns, vocês passaram da primeira etapa. A próxima pista ficará aqui.</p>
+    </div>
+  </div>
+
+  <!-- A gente conecta o JS sempre no final do body -->
+  <script src="script.js"></script>
+</body>
+</html>
