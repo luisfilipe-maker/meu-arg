@@ -1,29 +1,49 @@
-const SENHA_CORRETA = "teste"; // Depois trocamos por algo mais esperto
+// Senha em Morse: 24 de outubro de 2025
+const senhaCorreta = "..--- ....- / -.. . / --- ..- - ..- -... .-. --- / -.. . / ..--- ----- ..--- .....";
 
-const campoSenha = document.getElementById("campoSenha");
-const btnEnviar = document.getElementById("btnEnviar");
-const feedback = document.getElementById("feedback");
-const conteudoLiberado = document.getElementById("conteudoLiberado");
+function escreverComEfeito(elemento, texto, cor) {
+    elemento.style.color = cor;
+    elemento.textContent = "";
+    let i = 0;
 
-function verificarSenha() {
-  const digitado = campoSenha.value.trim().toLowerCase();
-
-  if (digitado === SENHA_CORRETA) {
-    feedback.textContent = "Acesso concedido.";
-    feedback.className = "sucesso";
-    conteudoLiberado.classList.remove("oculto");
-  } else {
-    feedback.textContent = "Chave inválida. Tente novamente.";
-    feedback.className = "erro";
-    conteudoLiberado.classList.add("oculto");
-  }
+    const intervalo = setInterval(() => {
+        elemento.textContent += texto.charAt(i);
+        i++;
+        if (i >= texto.length) {
+            clearInterval(intervalo);
+        }
+    }, 35);
 }
 
-btnEnviar.addEventListener("click", verificarSenha);
+function verificar(event) {
+    event.preventDefault(); // Evita recarregar a página
 
-// Permite apertar Enter no teclado
-campoSenha.addEventListener("keydown", function (evento) {
-  if (evento.key === "Enter") {
-    verificarSenha();
-  }
-});
+    const input = document.getElementById("senha");
+    const mensagem = document.getElementById("mensagem");
+    const output = document.getElementById("output");
+
+    const tentativaLimpa = input.value.trim().replace(/\s+/g, " ");
+
+    if (tentativaLimpa === senhaCorreta) {
+        escreverComEfeito(
+            mensagem,
+            "ACESSO LIBERADO. Arquivo descriptografado...",
+            "#33ff66"
+        );
+
+        // Adiciona uma pista na tela após acertar
+        setTimeout(() => {
+            const pista = document.createElement("p");
+            pista.textContent = "> LOG_02: Verifique o próximo canal no Discord.";
+            pista.style.color = "#ffb000";
+            pista.style.marginTop = "12px";
+            output.appendChild(pista);
+        }, 1600);
+    } else {
+        escreverComEfeito(
+            mensagem,
+            "ACESSO NEGADO. Chave inválida.",
+            "#ff3333"
+        );
+    }
+}
