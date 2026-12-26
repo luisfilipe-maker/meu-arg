@@ -3,40 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TERMINAL DE ACESSO // RESTRITO</title>
+    <title>TERMINAL_OS // 1998</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="terminal">
-        <div class="header">
-            <p>SISTEMA_ARQUIVO v1.4</p>
-            <p>STATUS: AGUARDANDO AUTENTICAÇÃO...</p>
+    <!-- TELA 1: BOOT + SENHA EM MORSE -->
+    <main id="boot-screen" class="boot-screen">
+        <div class="terminal">
+            <div class="header">
+                <span>BIOS v4.51 // ARQUIVO_NODE_09</span>
+                <span>STATUS: LOCKED</span>
+            </div>
+
+            <div class="output" id="output">
+                <p>&gt; Inicializando barramento serial...</p>
+                <p>&gt; Insira a chave em código Morse para montar o sistema de arquivos.</p>
+            </div>
+
+            <form id="login-form" onsubmit="verificar(event)">
+                <label for="senha">&gt; MORSE:</label>
+                <input
+                    type="text"
+                    id="senha"
+                    placeholder="..--- ....- / -.. . / ..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    autofocus
+                >
+                <button type="submit">MONTAR</button>
+            </form>
+
+            <p id="mensagem"></p>
+        </div>
+    </main>
+
+    <!-- TELA 2: DESKTOP SIMULADO -->
+    <section id="desktop-screen" class="desktop-screen hidden" aria-label="Área de trabalho do sistema">
+        <div class="desktop-icons">
+            <button class="desktop-icon" type="button" data-app="explorer">
+                <span class="icon-glyph">[DIR]</span>
+                <span>Arquivos</span>
+            </button>
+
+            <button class="desktop-icon" type="button" data-app="terminal">
+                <span class="icon-glyph">&gt;_</span>
+                <span>Console</span>
+            </button>
+
+            <button class="desktop-icon" type="button" data-app="readme">
+                <span class="icon-glyph">TXT</span>
+                <span>LEIA_ME.txt</span>
+            </button>
+
+            <button class="desktop-icon" type="button" data-app="trash">
+                <span class="icon-glyph">DEL</span>
+                <span>Lixeira</span>
+            </button>
         </div>
 
-        <div class="output" id="output">
-            <p>&gt; Conexão estabelecida.</p>
-            <p>&gt; Insira a chave de acesso para descriptografar os registros.</p>
+        <!-- JANELA: EXPLORADOR DE ARQUIVOS -->
+        <div class="window" id="win-explorer" style="top: 36px; left: 190px; width: 470px;">
+            <div class="window-bar" data-drag="win-explorer">
+                <span>C:\ARQUIVOS\</span>
+                <button type="button" class="win-close" data-close="win-explorer">X</button>
+            </div>
+            <div class="window-body explorer-layout">
+                <aside class="folder-tree">
+                    <button type="button" class="folder-btn active" data-folder="root">raiz/</button>
+                    <button type="button" class="folder-btn" data-folder="logs">logs/</button>
+                    <button type="button" class="folder-btn" data-folder="cofre">cofre/</button>
+                </aside>
+                <div class="file-list" id="file-list"></div>
+            </div>
         </div>
 
-        <form id="login-form" onsubmit="verificar(event)">
-            <label for="senha">&gt; CHAVE:</label>
-            <input 
-                type="text" 
-                id="senha" 
-                placeholder="Digite o código..." 
-                autocomplete="off" 
-                spellcheck="false"
-                autofocus
-            >
-            <button type="submit">ENTRAR</button>
-        </form>
+        <!-- JANELA: LEITOR DE ARQUIVOS -->
+        <div class="window hidden" id="win-viewer" style="top: 110px; left: 260px; width: 430px;">
+            <div class="window-bar" data-drag="win-viewer">
+                <span id="viewer-title">VISUALIZADOR</span>
+                <button type="button" class="win-close" data-close="win-viewer">X</button>
+            </div>
+            <div class="window-body">
+                <pre id="viewer-content" class="viewer-pre"></pre>
+                <div id="vault-unlock" class="vault-unlock hidden">
+                    <input type="text" id="vault-key" placeholder="Chave secundária (ex: ELDORIA)" autocomplete="off">
+                    <button type="button" id="vault-btn">ABRIR</button>
+                </div>
+            </div>
+        </div>
 
-        <p id="mensagem"></p>
-    </div>
+        <!-- JANELA: CONSOLE -->
+        <div class="window hidden" id="win-terminal" style="bottom: 64px; right: 28px; width: 440px;">
+            <div class="window-bar" data-drag="win-terminal">
+                <span>SHELL.EXE</span>
+                <button type="button" class="win-close" data-close="win-terminal">X</button>
+            </div>
+            <div class="window-body">
+                <div id="shell-output" class="shell-output">
+                    <div>Digite <b>help</b> para ver comandos (ls, cat, clear).</div>
+                </div>
+                <form id="shell-form" class="shell-form">
+                    <span>$</span>
+                    <input type="text" id="shell-input" autocomplete="off" spellcheck="false" placeholder="comando...">
+                </form>
+            </div>
+        </div>
 
-    <!-- Pista escondida no código-fonte: quem apertar F12 vai ver isso -->
+        <!-- BARRA INFERIOR -->
+        <footer class="taskbar">
+            <button type="button" id="start-btn" class="start-btn">INICIAR</button>
+            <div id="taskbar-windows" class="taskbar-windows"></div>
+            <span id="clock" class="clock">00:00</span>
+        </footer>
+    </section>
+
     <!-- LOG_01: Nem toda resposta está escrita em letras. Ouça os pontos e traços. -->
-
     <script src="script.js"></script>
 </body>
 </html>
