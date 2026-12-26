@@ -9,31 +9,37 @@ body {
     color: #33ff66;
     font-family: "Courier New", Courier, monospace;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    overflow-x: hidden;
+    overflow: hidden;
     position: relative;
 }
 
-/* Efeito de linhas de monitor CRT antigo */
+/* Scanlines CRT */
 body::before {
     content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background: repeating-linear-gradient(
         0deg,
-        rgba(0, 0, 0, 0.18),
-        rgba(0, 0, 0, 0.18) 1px,
+        rgba(0, 0, 0, 0.2),
+        rgba(0, 0, 0, 0.2) 1px,
         transparent 1px,
         transparent 3px
     );
     pointer-events: none;
-    z-index: 10;
+    z-index: 999;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* TELA DE BOOT */
+.boot-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
 
 .terminal {
@@ -41,25 +47,25 @@ body::before {
     max-width: 720px;
     background-color: #081108;
     border: 2px solid #1f7a38;
-    box-shadow: 0 0 25px rgba(51, 255, 102, 0.15), inset 0 0 15px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 0 25px rgba(51, 255, 102, 0.15), inset 0 0 15px rgba(0, 0, 0, 0.85);
     padding: 28px;
     border-radius: 4px;
-    text-shadow: 0 0 6px rgba(51, 255, 102, 0.45);
+    text-shadow: 0 0 6px rgba(51, 255, 102, 0.4);
 }
 
 .header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
     border-bottom: 1px dashed #1f7a38;
     padding-bottom: 12px;
     margin-bottom: 18px;
     font-size: 0.9rem;
-    letter-spacing: 1px;
-    opacity: 0.9;
 }
 
 .output {
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     line-height: 1.6;
-    font-size: 1rem;
 }
 
 #login-form {
@@ -69,52 +75,205 @@ body::before {
     align-items: center;
 }
 
-label {
-    font-weight: bold;
-    font-size: 1rem;
-}
-
-#senha {
+#senha,
+#vault-key,
+#shell-input {
     flex: 1;
-    min-width: 240px;
+    min-width: 180px;
     background-color: #030703;
     border: 1px solid #33ff66;
     color: #33ff66;
-    font-family: "Courier New", Courier, monospace;
-    font-size: 1rem;
-    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 9px 12px;
     outline: none;
-}
-
-#senha::placeholder {
-    color: rgba(51, 255, 102, 0.35);
-}
-
-#senha:focus {
-    box-shadow: 0 0 10px rgba(51, 255, 102, 0.35);
 }
 
 button {
     background-color: #0d2b15;
     border: 1px solid #33ff66;
     color: #33ff66;
-    font-family: "Courier New", Courier, monospace;
-    font-size: 0.95rem;
+    font-family: inherit;
     font-weight: bold;
-    padding: 10px 20px;
+    padding: 9px 16px;
     cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
 }
 
 button:hover {
     background-color: #33ff66;
     color: #050805;
-    text-shadow: none;
 }
 
 #mensagem {
-    margin-top: 18px;
-    min-height: 24px;
+    margin-top: 16px;
+    min-height: 22px;
     font-weight: bold;
+}
+
+/* DESKTOP */
+.desktop-screen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(51, 255, 102, 0.08), transparent 45%),
+        #060d08;
+    padding: 18px;
+}
+
+.desktop-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 112px;
+}
+
+.desktop-icon {
+    background: transparent;
+    border: 1px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 6px;
+    font-size: 0.82rem;
+}
+
+.desktop-icon:hover {
+    background: rgba(51, 255, 102, 0.12);
+    border-color: #1f7a38;
+    color: #33ff66;
+}
+
+.icon-glyph {
+    font-size: 1.15rem;
+    padding: 6px 10px;
+    border: 1px solid #1f7a38;
+    background: #09160c;
+}
+
+/* JANELAS */
+.window {
+    position: absolute;
+    min-width: 300px;
+    max-width: calc(100vw - 32px);
+    background: #08120a;
+    border: 2px solid #33ff66;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+    z-index: 20;
+}
+
+.window-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #12381d;
+    color: #b8ffca;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: grab;
+    user-select: none;
+}
+
+.win-close {
+    padding: 2px 8px;
+    font-size: 0.8rem;
+}
+
+.window-body {
+    padding: 12px;
+}
+
+.explorer-layout {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+    min-height: 220px;
+}
+
+.folder-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-right: 1px dashed #1f7a38;
+    padding-right: 8px;
+}
+
+.folder-btn.active {
+    background: #33ff66;
+    color: #050805;
+}
+
+.file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.file-item {
+    text-align: left;
+    background: #050b07;
+    border: 1px solid #1f7a38;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+}
+
+.viewer-pre {
+    white-space: pre-wrap;
     line-height: 1.5;
+    font-size: 0.9rem;
+    color: #c8ffd6;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.vault-unlock {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.shell-output {
+    height: 170px;
+    overflow-y: auto;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
+    padding-right: 4px;
+}
+
+.shell-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* TASKBAR */
+.taskbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 42px;
+    background: #09170d;
+    border-top: 2px solid #33ff66;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px;
+    z-index: 100;
+}
+
+.taskbar-windows {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+    overflow-x: auto;
+}
+
+.clock {
+    font-size: 0.85rem;
+    padding: 4px 8px;
+    border: 1px solid #1f7a38;
 }
